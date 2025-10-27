@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react"; 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -86,7 +86,7 @@ const Services = () => {
       sessions: "2-3 sessions"
     },
     { 
-      name: "Electro Couttry", 
+      name: "Electro Cautery", 
       short: "Precision skin tag removal",
       details: "Quick and effective removal of skin tags, warts, and minor skin imperfections using controlled electrical current. Minimal to no scarring.",
       duration: "15-20 min",
@@ -151,20 +151,22 @@ const Services = () => {
       duration: "45 min",
       recovery: "Ongoing"
     },
-    { 
-      name: "Spine Surgery", 
-      short: "Minimally invasive procedures",
-      details: "Advanced spinal surgeries for herniated discs, spinal stenosis, and degenerative conditions. Faster recovery with smaller incisions and less tissue damage.",
-      duration: "2-4 hours",
-      recovery: "6-12 weeks"
-    },
-    { 
-      name: "Physical Therapy", 
-      short: "Rehabilitation and recovery",
-      details: "Personalized exercise programs and manual therapy to restore strength, flexibility, and function. Expert guidance throughout your recovery journey.",
-      duration: "45-60 min",
-      recovery: "Ongoing"
-    }
+{
+  name: "Intra-Articular Injection",
+  short: "Precision joint therapy",
+  details: "A brief, image-assisted procedure delivering medication directly into the joint capsule to reduce inflammation and improve function. Options include corticosteroids, hyaluronic acid, or biologic injections (e.g., PRP), and the technique may be guided by ultrasound or fluoroscopy for accuracy. Used for diagnostic relief and symptom control in conditions such as osteoarthritis, inflammatory arthritis, bursitis, and joint effusions.",
+  duration: "5-20 minutes",
+  recovery: "Varies"
+}
+,
+   {
+  name: "Clubfoot Treatment",
+  short: "Rehabilitation and recovery",
+  details: "Comprehensive physiotherapy and guided exercise programs designed to support recovery after clubfoot correction. Focused on improving strength, flexibility, and mobility of the affected foot and leg, with manual therapy and personalized care to enhance long-term function and prevent relapse.",
+  duration: "45-60 min",
+  recovery: "Varies "
+}
+
   ];
 
   useEffect(() => {
@@ -314,12 +316,14 @@ const Services = () => {
                   >
                     <div className={`relative bg-card rounded-3xl border-2 border-border overflow-hidden transition-all duration-500 ${isMobile ? (isExpanded ? 'border-primary shadow-lg' : '') : 'hover:border-primary hover:shadow-[var(--shadow-glow)] group-hover:border-primary'} ${isMobile ? 'h-auto' : 'h-[500px]'}`}>
                       {/* Card number */}
-                      <div className="absolute top-4 md:top-6 right-4 md:right-6 w-12 h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-bold text-lg md:text-xl z-10 shadow-lg">
+                      <div
+                        className={`absolute z-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-bold ${isMobile ? 'top-3 left-4 w-10 h-10 text-sm shadow' : 'top-4 md:top-6 right-4 md:right-6 w-12 h-12 md:w-14 md:h-14 text-lg md:text-xl shadow-lg'}`}
+                      >
                         {(index + 1).toString().padStart(2, '0')}
                       </div>
 
                       {/* Content */}
-                      <div className="relative h-full p-6 md:p-8 flex flex-col">
+                      <div className={`relative h-full p-6 md:p-8 flex flex-col ${isMobile ? 'pl-16' : ''}`}>
                         {/* Title section - always visible */}
                         <div className="mb-4 md:mb-6">
                           <h3 className={`text-2xl md:text-3xl font-bold text-foreground mb-2 md:mb-3 transition-colors ${isMobile ? (isExpanded ? 'text-primary' : '') : 'group-hover:text-primary'}`}>
@@ -418,12 +422,14 @@ const Services = () => {
                   >
                     <div className={`relative bg-card rounded-3xl border-2 border-border overflow-hidden transition-all duration-500 ${isMobile ? (isExpanded ? 'border-accent shadow-lg' : '') : 'hover:border-accent hover:shadow-[var(--shadow-glow)] group-hover:border-accent'} ${isMobile ? 'h-auto' : 'h-[500px]'}`}>
                       {/* Card number */}
-                      <div className="absolute top-4 md:top-6 right-4 md:right-6 w-12 h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center text-white font-bold text-lg md:text-xl z-10 shadow-lg">
+                      <div
+                        className={`absolute z-10 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center text-white font-bold ${isMobile ? 'top-3 left-4 w-10 h-10 text-sm shadow' : 'top-4 md:top-6 right-4 md:right-6 w-12 h-12 md:w-14 md:h-14 text-lg md:text-xl shadow-lg'}`}
+                      >
                         {(index + 1).toString().padStart(2, '0')}
                       </div>
 
                       {/* Content */}
-                      <div className="relative h-full p-6 md:p-8 flex flex-col">
+                      <div className={`relative h-full p-6 md:p-8 flex flex-col ${isMobile ? 'pl-16' : ''}`}>
                         {/* Title section */}
                         <div className="mb-4 md:mb-6">
                           <h3 className={`text-2xl md:text-3xl font-bold text-foreground mb-2 md:mb-3 transition-colors ${isMobile ? (isExpanded ? 'text-accent' : '') : 'group-hover:text-accent'}`}>
